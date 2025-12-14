@@ -67,6 +67,18 @@ export async function searchByHandle(handle: String) {
     }
 
 }
+export async function getAllUser() {
+    try {
+        const response = await api.get(`/usuarios`);
+        return response.data;
+    } catch (error) {
+
+        if (isAxiosError(error) && error.response) {
+            throw new Error(error.response.data.error)
+        }
+
+    }
+}
 export async function getUserByHandle(handle: string) {
     try {
         //  console.log(handle)

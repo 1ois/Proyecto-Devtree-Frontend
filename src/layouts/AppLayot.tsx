@@ -1,4 +1,4 @@
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 
 import { useQuery } from '@tanstack/react-query';
 
@@ -14,6 +14,9 @@ export default function AppLayout() {
         retry: 2, //cuantas veces queremos que react intente la conexión
         refetchOnWindowFocus: false //no queremos que se hagan más consultas si cambiamos de pestaña
     })
+
+    const location = useLocation(); // 🔴 LÍNEA AGREGADA
+
     if (isLoading) return 'Cargando...'
     if (isError) {
         return <Navigate to={'/auth/login'} />
@@ -26,5 +29,17 @@ export default function AppLayout() {
 
 
 
-    if (data) return <Devtree data={data} />
+    if (data) {
+        const isDefaultRoute = location.pathname === '/usuarios' || location.pathname === '/usuarios/';
+        const tienePermisoLinks = data.permisos.includes('admin'); // Revisa el permiso real para la vista 'Links'
+        if (isDefaultRoute && !tienePermisoLinks) {
+            // Si el usuario está en la ruta por defecto (/admin), 
+            // no tiene el permiso para esa vista, PERO SÍ tiene permiso base,
+            // lo redirigimos a 'Mi Perfil'.
+            return <Navigate to={'/admin/profile'} replace />;
+        }
+        return <Devtree data={data} />
+    }
+    return null;
+
 }
