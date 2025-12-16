@@ -1,7 +1,7 @@
-import { BookmarkSquareIcon, CogIcon, UserIcon } from '@heroicons/react/20/solid'
+import { BookmarkSquareIcon, UserIcon } from '@heroicons/react/20/solid'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import type { NavigationTabsProps } from '../types'
-import { CakeIcon } from '@heroicons/react/20/solid'
+
 import { EyeIcon } from '@heroicons/react/24/solid'
 // Pestaña 'Links' (Inicio/Dashboard de la administración) - Requiere permiso 'base'
 const tabs = [

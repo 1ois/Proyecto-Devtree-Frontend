@@ -1,4 +1,4 @@
-import { Link, Outlet, useLocation } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 import NavigationTabs from "./NavigationTabs";
 import { useEffect, useState } from "react";
 import { DndContext, closestCenter, type DragEndEvent } from '@dnd-kit/core'

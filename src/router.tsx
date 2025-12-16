@@ -8,7 +8,7 @@ import ProfileView from "./views/ProfileView";
 import HomeView from "./views/HomeView";
 import HandleView from "./views/HandleView";
 import NotFoundView from "./views/NotFoundView";
-import Usuarios from "./views/UsuariosView";
+
 import UsuariosView from "./views/UsuariosView";
 export default function () {
     return (<BrowserRouter>
